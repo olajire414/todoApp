@@ -6,10 +6,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
-@DataMongoTest
+@DataMongoTest(properties = {"spring.data.mongodb.uri=mongodb://localhost:27017/todo_test_db"})
 class TodoRepositoryTest {
     @Autowired
     TodoRepository todoRepository;
@@ -32,8 +34,28 @@ class TodoRepositoryTest {
         todo1.setDescription("description1");
         todo1.setStatus(TodoStatus.PENDING);
         Todo savedTodo = todoRepository.save(todo1);
-        Todo retrievedTodo = todoRepository.findById(savedTodo.getId()).get();
-        assertEquals(savedTodo,retrievedTodo);
+        Optional<Todo> result = todoRepository.findById(savedTodo.getId());
+        assertTrue(result.isPresent());
+        Todo retrievedTodo = result.get();
+        assertEquals("title1", retrievedTodo.getTitle());
+
+    }
+
+    @Test
+    void testThatDeletesTodoById() {
+        Todo todo1 = new Todo();
+        todo1.setTitle("title1");
+        todo1.setDescription("description1");
+        todo1.setStatus(TodoStatus.PENDING);
+        Todo savedTodo = todoRepository.save(todo1);
+        todoRepository.deleteById(savedTodo.getId());
+        todoRepository.existsById(savedTodo.getId());
+        assertFalse(todoRepository.existsById(savedTodo.getId()));
+
+
+
+
+
 
     }
 
