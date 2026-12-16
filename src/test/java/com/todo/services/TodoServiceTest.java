@@ -2,17 +2,17 @@ package com.todo.services;
 
 import com.todo.data.models.Todo;
 import com.todo.data.repositories.TodoRepository;
+import com.todo.dtos.requests.TodoRequest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Optional;
+import static com.todo.utils.TodoMapper.mapRequest;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class TodoServiceTest {
@@ -22,19 +22,58 @@ class TodoServiceTest {
     TodoServiceImpl todoService;
 
   @Test
-  void testThatCreateTwoTodoObjects(){
-      List<Todo> todos = new ArrayList<>();
+  void testShouldReturnTwoTodosWhenGetAllTodosIsCalled(){
       Todo todo1 = new Todo();
       Todo todo2 = new Todo();
-      todos.add(todo1);
-      todos.add(todo2);
-      when(todoRepository.findAll()).thenReturn();
-
-
-
-
+      List<Todo> expectedTodos = List.of(todo1, todo2);
+      when(todoRepository.findAll()).thenReturn(expectedTodos);
+      List <Todo> actualTodos = todoService.getAllTodos();
+      verify(todoRepository).findAll();
+      assertEquals(2, actualTodos.size());
 
   }
+
+  @Test
+  void testShouldSaveAndReturnTodo(){
+      TodoRequest todoRequest = new TodoRequest();
+      todoRequest.setTitle("Read Java");
+      todoRequest.setDescription("Understand exception handling");
+
+      Todo todo  = mapRequest(todoRequest);
+      when(todoRepository.save(any(Todo.class))).thenReturn(todo);
+
+      Todo actualTodo = todoService.createTodo(todoRequest);
+      verify(todoRepository).save(any(Todo.class));
+      assertEquals("Read Java", actualTodo.getTitle());
+      assertEquals("Understand exception handling", actualTodo.getDescription());
+
+  }
+
+  @Test
+    void testShouldReturnTodoWhenIdExist(){
+      Todo todo = new Todo();
+      todo.setId("123");
+      todo.setTitle("Read Java");
+      todo.setDescription("Understand exception handling");
+
+      when(todoRepository.findById("123")).thenReturn(Optional.of(todo));
+      Todo retrievedTodo = todoService.getTodoById("123");
+      verify(todoRepository).findById("123");
+
+      assertEquals("123", retrievedTodo.getId());
+
+    }
+
+    @Test
+    void testShouldThrowExceptionWhenTodoDoesNotExist(){
+
+      when(todoRepository.findById("999")).thenReturn(Optional.empty());
+      assertThrows(RuntimeException.class,() -> todoService.getTodoById("999")
+      );
+        verify(todoRepository).findById("999");
+
+
+    }
 
 
 
