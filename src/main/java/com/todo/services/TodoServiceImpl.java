@@ -3,12 +3,11 @@ package com.todo.services;
 import com.todo.data.models.Todo;
 import com.todo.data.repositories.TodoRepository;
 import com.todo.dtos.requests.TodoRequest;
+import com.todo.exceptions.TodoNotFoundExceptions;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
-
 import static com.todo.utils.TodoMapper.mapRequest;
+
 @Service
 public class TodoServiceImpl implements TodoService {
     private final TodoRepository todoRepository;
@@ -21,14 +20,12 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public Todo createTodo(TodoRequest todoRequest) {
-        Todo todo1 = mapRequest(todoRequest);
-        Todo savedTodo = todoRepository.save(todo1);
-        return savedTodo;
+        Todo todo = mapRequest(todoRequest);
+        return todoRepository.save(todo);
     }
 
     @Override
     public List <Todo> getAllTodos() {
-
         return todoRepository.findAll();
 
     }
@@ -36,7 +33,7 @@ public class TodoServiceImpl implements TodoService {
     @Override
     public Todo getTodoById(String id) {
         return todoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Todo not found"));
+                .orElseThrow(() -> new TodoNotFoundExceptions("Todo with" + id + "not found"));
 
 
     }
@@ -47,9 +44,18 @@ public class TodoServiceImpl implements TodoService {
             todoRepository.deleteById(id);
         }
         else {
-            throw new IllegalArgumentException("Todo with id " + id + " not found");
+            throw new TodoNotFoundExceptions("Todo with id " + id + " not found");
 
         }
 
+    }
+
+    @Override
+    public Todo updateTodo(String id, TodoRequest todoRequest) {
+        Todo existingTodo =getTodoById(id);
+        existingTodo.setTitle(todoRequest.getTitle());
+        existingTodo.setDescription(todoRequest.getDescription());
+
+        return todoRepository.save(existingTodo);
     }
 }

@@ -2,7 +2,7 @@ package com.todo.utils;
 
 import com.todo.data.models.Todo;
 import com.todo.dtos.requests.TodoRequest;
-import com.todo.dtos.requests.TodoResponse;
+import com.todo.dtos.responses.TodoResponse;
 
 public class TodoMapper {
     public static Todo mapRequest(TodoRequest todoRequest) {

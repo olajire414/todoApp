@@ -3,6 +3,7 @@ package com.todo.services;
 import com.todo.data.models.Todo;
 import com.todo.data.repositories.TodoRepository;
 import com.todo.dtos.requests.TodoRequest;
+import com.todo.exceptions.TodoNotFoundExceptions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -50,7 +51,7 @@ class TodoServiceTest {
   }
 
   @Test
-    void testShouldReturnTodoWhenIdExist(){
+    void testShouldReturnTodoWhenIdExists(){
       Todo todo = new Todo();
       todo.setId("123");
       todo.setTitle("Read Java");
@@ -72,7 +73,22 @@ class TodoServiceTest {
       );
         verify(todoRepository).findById("999");
 
+    }
 
+    @Test
+    void testShouldDeleteTodoWhenTodoExists(){
+      when(todoRepository.existsById("123")).thenReturn(true);
+      todoService.deleteTodo("123");
+      verify(todoRepository).existsById("123");
+      verify(todoRepository).deleteById("123");
+    }
+
+    @Test
+    void testShouldThrowExceptionWhenDeletingMissingTodo(){
+      when(todoRepository.existsById("990")).thenReturn(false);
+      assertThrows(TodoNotFoundExceptions.class,() -> todoService.deleteTodo("990"));
+      verify(todoRepository).existsById("990");
+      verify(todoRepository, never()).deleteById("990");
     }
 
 

@@ -10,6 +10,7 @@ public interface TodoService {
     List <Todo> getAllTodos();
     Todo getTodoById(String id);
     void deleteTodo(String id);
+    Todo updateTodo(String id, TodoRequest todoRequest);
 
 
 
