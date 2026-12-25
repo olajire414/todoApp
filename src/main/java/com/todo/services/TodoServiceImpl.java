@@ -1,6 +1,7 @@
 package com.todo.services;
 
 import com.todo.data.models.Todo;
+import com.todo.data.models.TodoStatus;
 import com.todo.data.repositories.TodoRepository;
 import com.todo.dtos.requests.TodoRequest;
 import com.todo.exceptions.TodoNotFoundExceptions;
@@ -21,6 +22,7 @@ public class TodoServiceImpl implements TodoService {
     @Override
     public Todo createTodo(TodoRequest todoRequest) {
         Todo todo = mapRequest(todoRequest);
+        todo.setStatus(TodoStatus.PENDING);
         return todoRepository.save(todo);
     }
 

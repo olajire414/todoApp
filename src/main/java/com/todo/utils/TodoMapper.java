@@ -19,6 +19,7 @@ public class TodoMapper {
         todoResponse.setId(todo.getId());
         todoResponse.setTitle(todo.getTitle());
         todoResponse.setDescription(todo.getDescription());
+        todoResponse.setStatus(todo.getStatus());
         return todoResponse;
 
     }
