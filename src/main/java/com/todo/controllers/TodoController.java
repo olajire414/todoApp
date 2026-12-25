@@ -52,7 +52,7 @@ public class TodoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TodoResponse> updateTodo(@Valid @PathVariable String id, @RequestBody TodoRequest todoRequest) {
+    public ResponseEntity<TodoResponse> updateTodo( @PathVariable String id,@Valid @RequestBody TodoRequest todoRequest) {
         Todo updatedTodo = todoService.updateTodo(id,todoRequest);
         return ResponseEntity.ok(TodoMapper.mapResponseTo(updatedTodo));
     }

@@ -44,7 +44,7 @@ public class TodoServiceImpl implements TodoService {
             todoRepository.deleteById(id);
         }
         else {
-            throw new TodoNotFoundExceptions("Todo with id " + id + " not found");
+            throw new TodoNotFoundExceptions("Todo with id "  + id +  " not found");
 
         }
 
