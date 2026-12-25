@@ -57,6 +57,7 @@ public class TodoServiceImpl implements TodoService {
         Todo existingTodo =getTodoById(id);
         existingTodo.setTitle(todoRequest.getTitle());
         existingTodo.setDescription(todoRequest.getDescription());
+        existingTodo.setStatus(todoRequest.getStatus());
 
         return todoRepository.save(existingTodo);
     }
