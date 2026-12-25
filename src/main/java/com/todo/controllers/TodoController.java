@@ -16,7 +16,7 @@ import static com.todo.utils.TodoMapper.mapResponseTo;
 
 
 @RestController
-@CrossOrigin(origins = "/* your front-end's address */")
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/todos")
 public class TodoController {
 
